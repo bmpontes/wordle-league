@@ -1753,3 +1753,11 @@ begin
       using (bucket_id = 'marca' and public.is_admin());
   end if;
 end $$;
+
+-- ---------------------------------------------------------------------
+-- Despertador: o cron-job.org chama GET /rest/v1/rpc/ping (cabeçalho apikey) todos os dias
+-- para o projeto gratuito não ser pausado por inatividade. Não lê nenhuma tabela.
+-- ---------------------------------------------------------------------
+create or replace function public.ping() returns text
+language sql stable as $$ select 'ok'::text $$;
+grant execute on function public.ping() to anon, authenticated;

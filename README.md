@@ -170,7 +170,6 @@ Os jogadores têm a explicação completa na página **Regras**, gerada a partir
 | `js/api.js` | Recebe os pedidos das páginas (`/api/game/today`, `/api/admin/users`, …) e chama as funções do Supabase. |
 | `js/vendor/supabase.js` | Biblioteca oficial `@supabase/supabase-js` (cópia local, sem CDN). |
 | `supabase/1-esquema.sql` | Tabelas, regras e todas as funções da base de dados. Pode ser executado de novo para atualizar, sem perder dados. |
-| `.github/workflows/despertador.yml` | Pedido diário ao Supabase para o projeto gratuito não ser pausado por inatividade. |
 | `test/` | Testes automáticos e simulador local (ver [Desenvolvimento e testes](#desenvolvimento-e-testes)). |
 
 **Contas:** cada pessoa entra com o **nome de utilizador**. Por baixo, o Supabase Auth guarda-o como um email interno (`ana@wordle-league.local`), que nunca é usado para enviar mensagens. Não há recuperação de password por email: um administrador redefine-a no painel.
@@ -188,7 +187,7 @@ Os jogadores têm a explicação completa na página **Regras**, gerada a partir
 ## Custos e limites
 
 - **GitHub Pages e Actions:** gratuitos em repositórios públicos.
-- **Supabase (plano gratuito):** 500 MB de base de dados (o jogo usa uma fração mínima), 1 GB de ficheiros, sem cartão. O projeto é **pausado ao fim de 7 dias sem uso**; o [despertador](.github/workflows/despertador.yml) evita isso. Se mesmo assim acontecer, os dados não se perdem: basta carregar em **Restore project** em supabase.com.
+- **Supabase (plano gratuito):** 500 MB de base de dados (o jogo usa uma fração mínima), 1 GB de ficheiros, sem cartão. O projeto é **pausado ao fim de 7 dias sem uso**; um cronjob diário no cron-job.org (função `ping`) evita isso. Se mesmo assim acontecer, os dados não se perdem: basta carregar em **Restore project** em supabase.com.
 
 ## Desenvolvimento e testes
 

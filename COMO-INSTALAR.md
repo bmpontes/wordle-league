@@ -52,9 +52,14 @@ Não mude o `EMAIL_DOMAIN` depois de haver contas criadas.
 
 ## 4. Despertador do Supabase — ~1 min
 
-O workflow [`despertador.yml`](.github/workflows/despertador.yml) já está no repositório e corre todos os dias.
-Para confirmar que funciona: **Actions → Despertador Supabase → Run workflow**. Um ✓ verde quer dizer que está tudo bem.
-Se falhar, o GitHub envia um email.
+Um serviço gratuito chama o Supabase todos os dias para o projeto não ser pausado.
+A função `ping` já vem no `supabase/1-esquema.sql`.
+
+1. Crie conta em [cron-job.org](https://cron-job.org) → **Create cronjob**.
+2. **URL:** `https://<projeto>.supabase.co/rest/v1/rpc/ping` · **Schedule:** todos os dias.
+3. **Advanced → Headers → Add:** `apikey` = a chave `sb_publishable_...` (a mesma do `config.js`). Não acrescente `Authorization`.
+4. **Notifications:** ligue *Notify me when execution fails*.
+5. **Test run** deve dar **200 OK** → **Save**.
 
 ## 5. Primeira conta e listas de palavras — ~3 min
 
@@ -97,5 +102,5 @@ Se falhar, o GitHub envia um email.
 | "A aplicação ainda não está ligada à base de dados" | O `config.js` ainda tem os campos vazios. |
 | "O Supabase exige confirmação por email" ao criar conta | **Confirm email** ainda está ligado (passo 1.3). |
 | "Não foi possível criar a conta" | Registo desligado em **Admin → Parâmetros**, ou nome/password inválidos. |
-| Tudo dá erro de ligação depois de umas semanas sem uso | O projeto foi pausado: **Restore project** em supabase.com e verifique o despertador. |
+| Tudo dá erro de ligação depois de umas semanas sem uso | O projeto foi pausado: **Restore project** em supabase.com e verifique o cronjob no cron-job.org. |
 | "Ainda não existe uma lista de palavras secretas" | Falta importar a lista em **Admin → Palavras**. |

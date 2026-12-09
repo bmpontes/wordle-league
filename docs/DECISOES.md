@@ -67,7 +67,7 @@ Quando a especificação não definia um ponto, foi escolhida a solução mais s
 
 ## Limitações conhecidas
 
-1. **Plano gratuito do Supabase:** o projeto é pausado ao fim de 7 dias sem uso. O despertador (`.github/workflows/despertador.yml`) faz um pedido por dia; se o GitHub Actions estiver parado, o projeto pode ser pausado (os dados mantêm-se; reativa-se em supabase.com).
+1. **Plano gratuito do Supabase:** o projeto é pausado ao fim de 7 dias sem uso. Um cronjob no cron-job.org chama a função `ping` uma vez por dia (substituiu o workflow do GitHub Actions, que falhava e exigia commits mensais); se o cronjob falhar, o cron-job.org envia email e o projeto pode ser pausado (os dados mantêm-se; reativa-se em supabase.com).
 2. **Modo sem acentos:** palavras que só diferem nos acentos (por exemplo `PÔR`/`POR`) contam como a mesma palavra. Na seleção diária é usada a primeira por ordem alfabética.
 3. **Mudanças de parâmetros:** mudar o tamanho das palavras deixa inutilizadas as listas com outro tamanho até ser importada uma lista nova (o painel avisa). Mudar a política de acentos afeta o que é considerado "palavra já usada".
 4. **Streak e indisponibilidade:** se num dia não houver palavra disponível (lista vazia ou esgotada), ninguém joga e esse dia não conta para as streaks (não as quebra nem as aumenta).
